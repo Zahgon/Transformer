@@ -20,8 +20,6 @@ public class ClassService {
      * @return 班级名称
      */
     public String getName(Long classId) {
-        // 实际情况下应查询db
-        return "三年" + classId + "班";
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

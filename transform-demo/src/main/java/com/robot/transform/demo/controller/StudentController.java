@@ -18,11 +18,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import javax.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * 学生示例接口
@@ -34,12 +32,16 @@ import java.util.List;
 @RequestMapping("/student")
 @Slf4j
 public class StudentController {
+
     @Resource
     private StudentConvert studentConvert;
+
     @Resource
     private DictionaryService dictionaryService;
+
     @Resource
     private ClassService classService;
+
     @Resource
     private StudentService studentService;
 
@@ -50,22 +52,7 @@ public class StudentController {
      */
     @GetMapping("/old/{id}")
     public StudentVO getStudentOld(@PathVariable Long id) {
-        StudentVO studentVO = studentConvert.toVo(studentService.getById(id));
-        // 原始的转换逻辑，比较繁琐
-        // 1、班级名
-        String className = classService.getName(studentVO.getClassId());
-        studentVO.setClassName(className);
-        // 2、性别
-        Integer sex = studentVO.getSex();
-        String sexName = Dict.getTextByCode(Sex.class, sex);
-        studentVO.setSexName(sexName);
-        // 3、爱好
-        Integer hobbyCode = studentVO.getHobby();
-        String hobby = dictionaryService.getText("hobby", hobbyCode);
-        studentVO.setHobbyName(hobby);
-        // 4、小组成员和同桌，属于嵌套转换，这里比较麻烦就不写了..
-
-        return studentVO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +64,7 @@ public class StudentController {
     @GetMapping("/{id}")
     @Transform
     public StudentVO getStudent(@PathVariable Long id) {
-        return studentConvert.toVo(studentService.getById(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,15 +75,7 @@ public class StudentController {
     @GetMapping("/list/{number}")
     @Transform
     public List<StudentVO> getStudentForList(@PathVariable Integer number) {
-        // 示例代码，实际情况下应从db获取
-        List<StudentVO> list = new ArrayList<>();
-        for (int i = 0; i < number; i++) {
-            list.add(studentConvert.toVo(studentService.getById((long) i)));
-        }
-        // 同桌和小组成员，用来测试嵌套转换功能
-        list.get(0).setDeskmate(list.get(1));
-
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,20 +88,19 @@ public class StudentController {
     @GetMapping("/page")
     @Transform
     public IPage<StudentVO> getStudentPage() {
-        return new Page<StudentVO>().setRecords(getStudentForList(100));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * 4、转换插件支持自定义包装类
      * 解包器在项目实际使用时需自己实现
      *
-     * @link 启动项目后点击链接 <a href="http://localhost:8080/student/wrapper">查看效果</a> 
+     * @link 启动项目后点击链接 <a href="http://localhost:8080/student/wrapper">查看效果</a>
      * @see TransformConfig.ResultUnWrapper 自定义解包器示例
      */
     @GetMapping("/wrapper")
     @Transform
     public ResultWrapper<StudentVO> getStudentWrapper() {
-        return ResultWrapper.success(getStudent(1L));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

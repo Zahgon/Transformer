@@ -10,7 +10,6 @@ import org.springframework.beans.BeansException;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.util.Assert;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -26,10 +25,15 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @Data
 public class TransformField<T> {
+
     private Field field;
+
     private Field originField;
+
     private Transformer<T, Annotation> transformer;
+
     private Annotation transformAnnotation;
+
     /**
      * 转换结果缓存，线程级别
      */
@@ -52,7 +56,6 @@ public class TransformField<T> {
         this.transformAnnotation = field.getAnnotation(customTransformAnnotationType);
     }
 
-
     /**
      * 转换结果，并缓存
      *
@@ -60,19 +63,14 @@ public class TransformField<T> {
      */
     @SuppressWarnings("unchecked")
     public void transform(Object bean) throws IllegalAccessException {
-        T originalValue = (T) FieldUtils.readField(originField, bean, true);
-        if (originalValue == null) {
-            return;
-        }
-        String transformResult = transformResultCache.get().computeIfAbsent(originalValue, k -> transformer.transform(originalValue, transformAnnotation));
-        FieldUtils.writeField(field, bean, transformResult, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * 清除缓存
      */
     public void clearCache() {
-        transformResultCache.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +93,6 @@ public class TransformField<T> {
         throw new IllegalArgumentException("转换异常：无法自动推断" + fieldName + "的原始字段名，请使用注解@Transform的from属性指定被转换的字段");
     }
 
-
     /**
      * 获取实例，先从spring容器拿，没有的话尝试new
      */
@@ -106,7 +103,7 @@ public class TransformField<T> {
             try {
                 return transformerClass.getDeclaredConstructor().newInstance();
             } catch (Exception ex) {
-                throw new IllegalStateException("无法实例化转换器: " + transformerClass.getName()+ "，请确保它是 Spring Bean 或有无参构造器", ex);
+                throw new IllegalStateException("无法实例化转换器: " + transformerClass.getName() + "，请确保它是 Spring Bean 或有无参构造器", ex);
             }
         }
     }

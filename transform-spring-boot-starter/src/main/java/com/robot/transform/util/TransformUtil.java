@@ -4,11 +4,9 @@ import com.robot.transform.component.TransformClass;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.reflect.FieldUtils;
-
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-
 
 /**
  * 转换工具类
@@ -32,16 +30,7 @@ public class TransformUtil {
      * @param object 集合或单个bean
      */
     public static void transform(Object object) throws IllegalAccessException {
-        TransformClass transformClass = getTransformClassOfObject(object);
-        if (transformClass == null) {
-            // 获取不到转换类，表示object为null或者空集合
-            return;
-        }
-        Set<TransformClass> transformClassRecorder = new HashSet<>();
-        // 字段转换，并记录转换类
-        transform(object, transformClass, transformClassRecorder);
-        // 清空缓存
-        transformClassRecorder.forEach(TransformClass::clearCache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,9 +59,7 @@ public class TransformUtil {
                 Object fieldValue = FieldUtils.readField(field, bean, true);
                 transform(fieldValue, transformClassOfField, transformClassRecorder);
             }
-
         }
-
     }
 
     /**
@@ -96,11 +83,9 @@ public class TransformUtil {
             }
         }
         return getTransformClassFromClass(obj.getClass());
-
     }
 
     public static TransformClass getTransformClassFromClass(Class<?> clazz) {
-        return TRANSFORM_CLASS_CACHE.computeIfAbsent(clazz, TransformClass::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

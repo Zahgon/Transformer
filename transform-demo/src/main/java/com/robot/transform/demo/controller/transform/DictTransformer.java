@@ -4,7 +4,6 @@ import com.robot.transform.demo.service.DictionaryService;
 import com.robot.transform.transformer.IDictTransformer;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
-
 import javax.annotation.Resource;
 
 /**
@@ -15,12 +14,12 @@ import javax.annotation.Resource;
  */
 @Component
 public class DictTransformer implements IDictTransformer<Integer> {
+
     @Resource
     private DictionaryService dictionaryService;
 
     @Override
     public String transform(@NonNull Integer dictCode, String group) {
-        // 实际情况这里可以调用远程服务或本地db查询
-        return dictionaryService.getText(group, dictCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

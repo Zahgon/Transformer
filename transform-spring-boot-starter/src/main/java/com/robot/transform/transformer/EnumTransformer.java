@@ -3,9 +3,7 @@ package com.robot.transform.transformer;
 import com.robot.dict.Dict;
 import com.robot.transform.annotation.TransformEnum;
 import org.springframework.lang.NonNull;
-
 import java.io.Serializable;
-
 
 /**
  * 枚举转换器
@@ -17,7 +15,6 @@ public class EnumTransformer<T extends Serializable> implements Transformer<T, T
     @Override
     @SuppressWarnings("unchecked")
     public String transform(@NonNull T enumCode, TransformEnum annotation) {
-        return Dict.getTextByCode((Class<? extends Dict<T>>) annotation.value(), enumCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

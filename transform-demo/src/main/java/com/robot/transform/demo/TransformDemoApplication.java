@@ -12,6 +12,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class TransformDemoApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(TransformDemoApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

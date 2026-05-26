@@ -6,7 +6,6 @@ import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.util.Assert;
-
 import java.lang.reflect.Field;
 import java.util.*;
 
@@ -20,10 +19,12 @@ import java.util.*;
 public class TransformClass {
 
     private Class<?> clazz;
+
     /**
      * 需要转换的字段集合
      */
     private List<TransformField<?>> transformFields = new ArrayList<>();
+
     /**
      * 需要嵌套转换的字段及其对应的转换类
      */
@@ -49,16 +50,7 @@ public class TransformClass {
      * @param obj 对象或集合
      */
     public void transform(Object obj) throws IllegalAccessException {
-        if (obj == null) {
-            return;
-        }
-        if (obj instanceof Collection) {
-            for (Object bean : (Collection<?>) obj) {
-                transformBean(bean);
-            }
-        } else {
-            transformBean(obj);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,10 +68,8 @@ public class TransformClass {
      * 清空转换缓存
      */
     public void clearCache() {
-        // 清空字段转换缓存
-        transformFields.forEach(TransformField::clearCache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private Class<?> getClassFromField(Field field) {
         Class<?> fieldType = field.getType();

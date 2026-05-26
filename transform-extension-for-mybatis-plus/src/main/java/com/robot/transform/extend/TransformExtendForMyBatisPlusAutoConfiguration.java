@@ -18,7 +18,7 @@ public class TransformExtendForMyBatisPlusAutoConfiguration {
      */
     @Bean
     public IPageUnWrapper<Object> iPageUnWrapper() {
-        return new IPageUnWrapper<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -26,7 +26,6 @@ public class TransformExtendForMyBatisPlusAutoConfiguration {
      */
     @Bean
     public ForeignKeyTransformer foreignKeyTransformer() {
-        return new ForeignKeyTransformer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

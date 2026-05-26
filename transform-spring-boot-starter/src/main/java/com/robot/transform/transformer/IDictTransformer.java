@@ -3,7 +3,6 @@ package com.robot.transform.transformer;
 import com.robot.transform.annotation.TransformDict;
 import org.springframework.lang.NonNull;
 
-
 /**
  * 数据字典转换器接口
  * 注意需要自行实现接口后（名字必须是DictTransformer）并注入spring容器才能正常使用
@@ -11,6 +10,7 @@ import org.springframework.lang.NonNull;
  * @author R
  */
 public interface IDictTransformer<T> extends Transformer<T, TransformDict> {
+
     /**
      * 转换
      *
@@ -20,7 +20,7 @@ public interface IDictTransformer<T> extends Transformer<T, TransformDict> {
      */
     @Override
     default String transform(@NonNull T originalValue, TransformDict transformDict) {
-        return transform(originalValue, transformDict.group());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,6 +31,4 @@ public interface IDictTransformer<T> extends Transformer<T, TransformDict> {
      * @return 转换后的值
      */
     String transform(@NonNull T originalValue, String group);
-
-
 }

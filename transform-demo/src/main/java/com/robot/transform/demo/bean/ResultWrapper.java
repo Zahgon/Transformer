@@ -11,21 +11,19 @@ import lombok.Setter;
 @Setter
 @Getter
 public class ResultWrapper<T> {
-    private String code;
-    private String message;
-    private T data;
 
+    private String code;
+
+    private String message;
+
+    private T data;
 
     public ResultWrapper(String code, String message) {
         this.code = code;
         this.message = message;
     }
 
-
     public static <T> ResultWrapper<T> success(T data) {
-        ResultWrapper<T> objectDataResult = new ResultWrapper<>("200", "success");
-        objectDataResult.setData(data);
-        return objectDataResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

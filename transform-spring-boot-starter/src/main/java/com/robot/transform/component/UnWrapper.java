@@ -3,7 +3,6 @@ package com.robot.transform.component;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.lang.NonNull;
 
-
 /**
  * 解包器
  * <p>
@@ -30,6 +29,6 @@ public interface UnWrapper<T> extends Converter<T, Object> {
      */
     @Override
     default Object convert(@NonNull T source) {
-        return unWrap(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

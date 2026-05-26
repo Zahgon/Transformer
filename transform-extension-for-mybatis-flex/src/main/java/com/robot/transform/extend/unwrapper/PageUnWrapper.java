@@ -1,9 +1,7 @@
 package com.robot.transform.extend.unwrapper;
 
-
 import com.mybatisflex.core.paginate.Page;
 import com.robot.transform.component.UnWrapper;
-
 
 /**
  * mybatis-plus的IPage解包器
@@ -15,7 +13,6 @@ public class PageUnWrapper<T> implements UnWrapper<Page<T>> {
 
     @Override
     public Object unWrap(Page<T> source) {
-        return source.getRecords();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

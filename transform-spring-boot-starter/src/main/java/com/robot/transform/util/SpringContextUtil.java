@@ -17,12 +17,11 @@ public class SpringContextUtil implements ApplicationContextAware {
 
     private static ApplicationContext context;
 
-
     /**
      * 获取示例，如果找不到会报错
      */
     public static <T> T getBean(Class<T> clazz) {
-        return context.getBean(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void setContext(ApplicationContext context) {
@@ -31,7 +30,6 @@ public class SpringContextUtil implements ApplicationContextAware {
 
     @Override
     public void setApplicationContext(@NonNull ApplicationContext applicationContext) throws BeansException {
-        setContext(applicationContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

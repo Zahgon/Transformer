@@ -4,7 +4,6 @@ import com.robot.transform.demo.service.ClassService;
 import com.robot.transform.transformer.SimpleTransformer;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
-
 import javax.annotation.Resource;
 import java.util.Optional;
 
@@ -22,7 +21,6 @@ public class ClassTransformer implements SimpleTransformer<Long> {
 
     @Override
     public String transform(@NonNull Long classId) {
-        String className = classService.getName(classId);
-        return Optional.ofNullable(className).orElse(String.valueOf(classId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

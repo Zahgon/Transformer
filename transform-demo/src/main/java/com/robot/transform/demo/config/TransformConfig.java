@@ -16,22 +16,17 @@ public class TransformConfig {
 
     @Bean
     public ResultUnWrapper resultUnWrapper() {
-        return new ResultUnWrapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * 注册ResultWrapper的解包器
      */
     public static class ResultUnWrapper implements UnWrapper<ResultWrapper<?>> {
+
         @Override
         public Object unWrap(ResultWrapper<?> source) {
-            Object data = source.getData();
-            if (data instanceof IPage) {
-                return ((IPage<?>) data).getRecords();
-            }
-            // List或bean直接返回
-            return data;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

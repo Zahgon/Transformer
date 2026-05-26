@@ -1,7 +1,6 @@
 package com.robot.transform.demo.service;
 
 import org.springframework.stereotype.Service;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,6 +13,7 @@ import java.util.Map;
  */
 @Service
 public class DictionaryService {
+
     private static final Map<Integer, String> MAP = new HashMap<>();
 
     static {
@@ -31,11 +31,6 @@ public class DictionaryService {
      * @return 文本
      */
     public String getText(String group, Integer dictCode) {
-        // 此处模拟从数据字典表中查询
-        String groupName = "hobby";
-        if (groupName.equals(group)) {
-            return MAP.get(dictCode);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
